@@ -1,5 +1,14 @@
 import * as productModel from '../models/product.model.js';
 
+// Función de validación de precio (reutilizable)
+function validarPrecio(price) {
+  const num = Number(price);
+  if (typeof price !== 'number' || !Number.isFinite(num) || num <= 0) {
+    return { valid: false, message: 'El precio debe ser un número finito mayor que cero' };
+  }
+  return { valid: true };
+}
+
 // Obtener todos los productos
 export const getAllProductsService = async () => {
   const products = await productModel.getAllProducts();
@@ -16,7 +25,7 @@ export const getProductByIdService = async (id) => {
   const product = await productModel.getProductById(id);
   
   if (!product) {
-    return { success: false, message: `Producto con ID ${id} no encontrado` };
+    return { success: false, status: 404, message: `Producto con ID ${id} no encontrado` };
   }
   
   return { success: true, data: product };
@@ -27,12 +36,14 @@ export const createProductService = async (productData) => {
   if (!productData.title || !productData.price || !productData.category) {
     return { 
       success: false, 
+      status: 400,
       message: 'Los campos title, price y category son obligatorios' 
     };
   }
   
-  if (productData.price <= 0) {
-    return { success: false, message: 'El precio debe ser mayor a 0' };
+  const validacion = validarPrecio(productData.price);
+  if (!validacion.valid) {
+    return { success: false, status: 400, message: validacion.message };
   }
   
   const newProduct = await productModel.createProduct(productData);
@@ -44,11 +55,14 @@ export const updateProductService = async (id, productData) => {
   const product = await productModel.getProductById(id);
   
   if (!product) {
-    return { success: false, message: `Producto con ID ${id} no encontrado` };
+    return { success: false, status: 404, message: `Producto con ID ${id} no encontrado` };
   }
   
-  if (productData.price !== undefined && productData.price <= 0) {
-    return { success: false, message: 'El precio debe ser mayor a 0' };
+  if (productData.price !== undefined) {
+    const validacion = validarPrecio(productData.price);
+    if (!validacion.valid) {
+      return { success: false, status: 400, message: validacion.message };
+    }
   }
   
   const updatedProduct = await productModel.updateProduct(id, productData);
@@ -60,7 +74,7 @@ export const deleteProductService = async (id) => {
   const product = await productModel.getProductById(id);
   
   if (!product) {
-    return { success: false, message: `Producto con ID ${id} no encontrado` };
+    return { success: false, status: 404, message: `Producto con ID ${id} no encontrado` };
   }
   
   await productModel.deleteProduct(id);
