@@ -21,7 +21,7 @@ export const getProductById = async (req, res) => {
     const result = await productService.getProductByIdService(id);
     
     if (!result.success) {
-      return res.status(404).json(result);
+      return res.status(result.status || 404).json(result);
     }
     
     res.status(200).json(result);
@@ -41,7 +41,7 @@ export const createProduct = async (req, res) => {
     const result = await productService.createProductService(productData);
     
     if (!result.success) {
-      return res.status(400).json(result);
+      return res.status(result.status || 400).json(result);
     }
     
     res.status(201).json(result);
@@ -62,7 +62,7 @@ export const updateProduct = async (req, res) => {
     const result = await productService.updateProductService(id, productData);
     
     if (!result.success) {
-      return res.status(404).json(result);
+      return res.status(result.status || 400).json(result);
     }
     
     res.status(200).json(result);
@@ -82,7 +82,7 @@ export const deleteProduct = async (req, res) => {
     const result = await productService.deleteProductService(id);
     
     if (!result.success) {
-      return res.status(404).json(result);
+      return res.status(result.status || 404).json(result);
     }
     
     res.status(200).json(result);
