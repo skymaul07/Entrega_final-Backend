@@ -3,8 +3,8 @@ import jwt from 'jsonwebtoken';
 // Usuario de prueba (en producción vendría de una base de datos)
 const USER = {
   id: '1',
-  email: 'admin@skymaul.com',
-  password: 'admin123'
+  email: process.env.ADMIN_EMAIL,
+  password: process.env.ADMIN_PASSWORD
 };
 
 export const loginService = async (email, password) => {
