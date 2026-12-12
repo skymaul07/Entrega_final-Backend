@@ -30,8 +30,11 @@ API REST para la gestión de productos (CRUD) con autenticación JWT y base de d
 | DELETE | /api/products/:id | Elimina un producto | JWT |
 
 ## 🔐 Credenciales de Prueba
-- **Email:** admin@skymaul.com
-- **Password:** admin123
+Para probar las rutas protegidas, utiliza credenciales de ejemplo en el endpoint de login:
+- **Email:** `usuario@ejemplo.com`
+- **Password:** `password123`
+
+> 🔒 *Nota: Las credenciales reales se configuran como variables de entorno (`ADMIN_EMAIL` y `ADMIN_PASSWORD`) en el servidor y no se publican en el repositorio por seguridad.*
 
 ## ⚙️ Variables de Entorno
 El proyecto requiere un archivo .env en la raíz con las variables PORT, JWT_SECRET_KEY y las credenciales de Firebase. Este archivo NO se sube al repositorio por seguridad.
